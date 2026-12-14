@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceCommand — Settings & Custom Commands</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>VoiceCommand Settings</h1>
+        <p class="subtitle">Configure microphone access, speech language, and custom voice commands.</p>
+      </div>
+      <span class="shortcut-pill">Shortcut: Alt+Shift+V (Mac: Cmd+Shift+V)</span>
+    </header>
+
+    <section class="card" id="micCard">
+      <h2>1. Microphone Permission</h2>
+      <p class="desc">Chrome requires microphone permission on the extension origin before the toolbar popup can listen.</p>
+      <div class="mic-row">
+        <button id="requestMicBtn" class="btn-primary">Enable Microphone Access</button>
+        <span id="micPermStatus" class="status-pill">Checking...</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Voice Settings</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>Recognition Language</span>
+          <select id="languageSelect">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="es-ES">Spanish (Spain)</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="ja-JP">Japanese</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Speech Engine</span>
+          <select id="speechEngineSelect">
+            <option value="auto">Auto (Whisper on Brave, Web Speech on Chrome)</option>
+            <option value="whisper">Whisper (Works in Brave &amp; Chromium)</option>
+            <option value="webspeech">Browser Web Speech (Chrome / Edge)</option>
+          </select>
+        </label>
+
+        <div id="whisperConfigBox" class="whisper-box">
+          <label class="field">
+            <span>Whisper Provider</span>
+            <select id="whisperProviderSelect">
+              <option value="groq">Groq Whisper (Fast, Free Tier)</option>
+              <option value="openai">OpenAI Whisper</option>
+              <option value="local">Local Whisper Server (localhost)</option>
+            </select>
+          </label>
+
+          <label class="field" id="whisperApiKeyField">
+            <span>API Key (stored locally in browser sync)</span>
+            <input type="password" id="whisperApiKeyInput" placeholder="gsk_... or sk-..." />
+          </label>
+
+          <label class="field hidden" id="whisperEndpointField">
+            <span>Local Whisper Endpoint URL</span>
+            <input type="text" id="whisperEndpointInput" placeholder="http://localhost:8080/inference" />
+          </label>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="autoListenCheck" />
+          <span>Auto-start listening when popup opens (requires mic permission)</span>
+        </label>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="continuousCheck" />
+          <span>Continuous mode (keep listening for multiple commands)</span>
+        </label>
+      </div>
+      <div class="actions-row">
+        <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+        <span id="saveStatus" class="save-msg"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Custom Voice Commands</h2>
+      <p class="desc">Map any spoken phrase to a URL, web search, or text snippet.</p>
+
+      <form id="addCommandForm" class="add-form">
+        <input type="text" id="cmdPhrase" placeholder='Spoken phrase (e.g. "open docs")' required />
+        <select id="cmdAction">
+          <option value="open_url">Open URL</option>
+          <option value="search_web">Search Web</option>
+          <option value="dictate_text">Dictate Text</option>
+        </select>
+        <input type="text" id="cmdValue" placeholder="URL, search query, or text" required />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+
+      <ul id="customCommandList" class="command-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Built-in Voice Commands</h2>
+      <div class="ref-grid">
+        <div><strong>Tabs:</strong> "new tab", "close tab", "next tab", "previous tab", "duplicate tab", "pin tab", "mute tab"</div>
+        <div><strong>Navigation:</strong> "go back", "go forward", "reload", "open &lt;site&gt;", "search &lt;query&gt;"</div>
+        <div><strong>Page &amp; Clicks:</strong> "scroll down", "scroll up", "scroll to top", "scroll to bottom", "click &lt;label&gt;"</div>
+        <div><strong>Dictation:</strong> "type &lt;text&gt;", "clear input", "press enter", "dictation mode", "command mode", "stop listening"</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

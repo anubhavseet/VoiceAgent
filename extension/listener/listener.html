@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VoiceCommand — Background Listener</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f1117;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .panel {
+      width: min(440px, 92vw);
+      background: #181b24;
+      border: 1px solid #2c3144;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .muted {
+      color: #9ca3af;
+      font-size: 13px;
+    }
+    .transcript {
+      background: #222634;
+      border: 1px solid #2c3144;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 44px;
+      font-size: 14px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #222634;
+      border: 1px solid #2c3144;
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div class="row">
+      <div><span class="dot"></span><strong>VoiceCommand Active</strong></div>
+      <div class="btn-row">
+        <button id="optionsBtn" class="secondary">Settings</button>
+        <button id="stopBtn">Stop Listening</button>
+      </div>
+    </div>
+    <p class="muted" id="statusText">Listening in the background across tabs. Keep this pinned tab open.</p>
+    <div class="transcript" id="transcriptBox">Waiting for speech...</div>
+    <div class="muted" id="feedbackBox"></div>
+  </div>
+  <script src="../commands.js"></script>
+  <script src="listener.js"></script>
+</body>
+</html>

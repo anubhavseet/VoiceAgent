@@ -1,0 +1,57 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const steps = [
+  {
+    step: "1",
+    title: "Start the NestJS + MongoDB backend",
+    detail: "Launch MongoDB with docker compose and start the API server on port 4000."
+  },
+  {
+    step: "2",
+    title: "Load the Chrome / Brave MV3 extension",
+    detail: "Open chrome://extensions or brave://extensions, enable Developer mode, and load the extension/ folder."
+  },
+  {
+    step: "3",
+    title: "Fill your User Data Vault",
+    detail: "Open the React Dashboard on port 3000, create an account, and save your profile and custom keys."
+  },
+  {
+    step: "4",
+    title: "Speak or queue tasks from the Side Panel",
+    detail: "Use fast local voice commands (\"new tab\", \"scroll down\") or AI tasks (\"fill this form\", \"stop all\")."
+  }
+];
+---
+
+<BaseLayout
+  title="Quickstart — VoiceAgent"
+  description="Set up the VoiceAgent backend, React Dashboard, and Chrome/Brave extension in four steps."
+  canonicalPath="/docs"
+>
+  <section class="max-w-4xl mx-auto px-6 py-16 lg:py-24 space-y-10">
+    <div class="space-y-3 border-b border-hairline pb-6">
+      <h1 class="font-display text-4xl font-medium text-ink">
+        Quickstart guide
+      </h1>
+      <p class="text-base text-ink-muted">
+        Get VoiceAgent running across your browser, dashboard, and backend in a few minutes.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      {steps.map((s) => (
+        <div class="bg-surface border border-hairline rounded-xl p-6 flex items-start gap-4">
+          <span class="font-mono text-xs font-semibold w-7 h-7 rounded-full bg-inset border border-hairline flex items-center justify-center shrink-0">
+            {s.step}
+          </span>
+          <div>
+            <h2 class="text-base font-semibold text-ink">{s.title}</h2>
+            <p class="text-sm text-ink-muted mt-1">{s.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

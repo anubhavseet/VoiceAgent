@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceCommand</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot" id="statusDot"></span>
+        <h1>VoiceCommand</h1>
+      </div>
+      <div class="header-actions">
+        <span class="shortcut-badge" title="Keyboard shortcut">Alt+Shift+V</span>
+        <button id="openOptionsBtn" class="icon-btn" title="Settings & Custom Commands" aria-label="Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.41 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="micBanner" class="banner hidden">
+      <p>Microphone permission is needed to listen for voice commands.</p>
+      <button id="grantMicBtn" class="btn-secondary">Grant Mic Access</button>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Voice mode">
+      <button id="modeCommandBtn" class="mode-btn active" data-mode="command">Command</button>
+      <button id="modeDictationBtn" class="mode-btn" data-mode="dictation">Dictation</button>
+    </div>
+
+    <main class="mic-stage">
+      <button id="micBtn" class="mic-button" aria-pressed="false">
+        <span class="mic-pulse"></span>
+        <svg class="mic-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+          <line x1="8" y1="23" x2="16" y2="23"></line>
+        </svg>
+      </button>
+      <p id="micStatus" class="mic-status">Click the mic to start listening</p>
+    </main>
+
+    <section class="transcript-card">
+      <div class="card-label">Live Transcript</div>
+      <div id="transcriptText" class="transcript-text muted">Waiting for speech...</div>
+      <div id="actionFeedback" class="action-feedback"></div>
+    </section>
+
+    <section class="cheatsheet">
+      <div class="card-label">Try saying</div>
+      <div class="chips">
+        <span class="chip">New tab</span>
+        <span class="chip">Scroll down</span>
+        <span class="chip">Search weather</span>
+        <span class="chip">Fill this form</span>
+        <span class="chip">Stop all</span>
+      </div>
+    </section>
+
+    <button id="openSidePanelBtn" class="btn-sidepanel">Open AI Agent Side Panel</button>
+  </div>
+
+  <script src="../commands.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

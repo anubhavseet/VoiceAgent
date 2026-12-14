@@ -1,0 +1,14 @@
+:root {
+  --va-canvas: #F7F4EE;
+  --va-surface: #FFFFFF;
+  --va-inset: #EFEAE0;
+  --va-ink: #181615;
+  --va-muted: #66605A;
+  --va-hairline: #E2DCD2;
+  --va-signal: #C84B24;
+  --va-amber: #C97A16;
+  --va-emerald: #1F7A53;
+  --va-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --va-font-display: "Newsreader", Georgia, serif;
+  --va-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

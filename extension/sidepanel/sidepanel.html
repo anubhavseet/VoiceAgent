@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceAgent Side Panel</title>
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="sp-app">
+    <header class="sp-header">
+      <div class="sp-brand">
+        <span class="dot" id="connDot"></span>
+        <h1>VoiceAgent</h1>
+      </div>
+      <div class="sp-actions">
+        <button id="openDashboardBtn" class="btn-ghost" title="Open Web Dashboard">Dashboard</button>
+        <button id="openOptionsBtn" class="btn-ghost" title="Extension Settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- Backend Sign-In -->
+    <section id="authCard" class="card">
+      <h2>Connect to workspace</h2>
+      <p class="muted">Sign in to sync your Data Vault and live approvals.</p>
+      <input type="text" id="backendUrlInput" value="http://localhost:4000" placeholder="Backend URL" />
+      <input type="email" id="loginEmail" placeholder="Email" />
+      <input type="password" id="loginPassword" placeholder="Password" />
+      <button id="loginBtn" class="btn-primary">Sign In</button>
+      <p id="authMsg" class="error-text"></p>
+    </section>
+
+    <!-- Active Agent Controls -->
+    <main id="agentPanel" class="stack hidden">
+      <section class="card">
+        <div class="row-between">
+          <label class="toggle-row">
+            <input type="checkbox" id="alwaysOnCheck" />
+            <span>Always-on wake word</span>
+          </label>
+          <button id="stopAllBtn" class="btn-danger-sm">Stop All</button>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="Speak or type a task (e.g. fill this form)..." />
+          <button type="submit" class="btn-primary">Run</button>
+        </form>
+
+        <div class="row-between">
+          <button id="micToggleBtn" class="btn-secondary">Start Background Mic</button>
+          <label class="toggle-row">
+            <input type="checkbox" id="isolatedTabCheck" checked />
+            <span>Isolate tab</span>
+          </label>
+        </div>
+        <p id="statusMsg" class="muted status-line"></p>
+      </section>
+
+      <!-- Inline HITL Approvals -->
+      <section class="card" id="hitlSection">
+        <div class="row-between">
+          <h2>Pending Approvals</h2>
+          <span class="section-tag">HITL</span>
+        </div>
+        <div id="hitlList" class="stack">
+          <p class="muted">No pending approvals.</p>
+        </div>
+      </section>
+
+      <!-- Parallel Task Queue -->
+      <section class="card">
+        <div class="row-between">
+          <h2>Task Queue</h2>
+          <span class="section-tag">Live</span>
+        </div>
+        <div id="taskQueueList" class="stack">
+          <p class="muted">No tasks queued.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../vendor/socket.io.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

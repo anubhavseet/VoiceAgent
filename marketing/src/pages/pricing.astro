@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const plans = [
+  {
+    name: "Free",
+    price: "$0",
+    period: "/month",
+    summary: "For trying voice navigation and single-workflow form filling.",
+    features: [
+      "100 executed tasks per month",
+      "30 minutes (1,800s) of voice transcription",
+      "Up to 2 parallel browser tasks",
+      "User Data Vault & 4-level HITL gates"
+    ],
+    cta: "Start free",
+    href: "/docs",
+    featured: false
+  },
+  {
+    name: "Pro",
+    price: "$24",
+    period: "/month",
+    summary: "For daily operators running multi-tab research and automated data entry.",
+    features: [
+      "5,000 executed tasks per month",
+      "10 hours (36,000s) of voice transcription",
+      "Up to 5 parallel browser tasks",
+      "Priority LLM planning & custom vault keys"
+    ],
+    cta: "Upgrade in Dashboard",
+    href: "http://localhost:3000",
+    featured: true
+  }
+];
+---
+
+<BaseLayout
+  title="Pricing — VoiceAgent"
+  description="Simple Free and Pro plans aligned with monthly task, voice transcription, and parallel tab limits."
+  canonicalPath="/pricing"
+>
+  <section class="max-w-5xl mx-auto px-6 py-16 lg:py-24 space-y-12">
+    <div class="max-w-2xl space-y-3">
+      <h1 class="font-display text-4xl sm:text-5xl font-medium text-ink">
+        Predictable plans for hands-free browser work.
+      </h1>
+      <p class="text-base text-ink-muted">
+        Start free on your local browser. Upgrade to Pro when you need higher monthly task volume and 5 parallel tabs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {plans.map((plan) => (
+        <div
+          class={`rounded-2xl p-8 flex flex-col justify-between border ${
+            plan.featured
+              ? "bg-surface border-signal"
+              : "bg-surface border-hairline"
+          }`}
+        >
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-2xl font-medium text-ink">{plan.name}</h2>
+              {plan.featured && (
+                <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-signal/10 text-signal border border-signal/30">
+                  Most popular
+                </span>
+              )}
+            </div>
+
+            <div class="flex items-baseline gap-1">
+              <span class="font-display text-4xl font-medium text-ink">{plan.price}</span>
+              <span class="text-sm text-ink-muted">{plan.period}</span>
+            </div>
+
+            <p class="text-sm text-ink-muted">{plan.summary}</p>
+
+            <ul class="space-y-2.5 pt-2 border-t border-hairline text-sm text-ink">
+              {plan.features.map((f) => (
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald shrink-0"></span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href={plan.href}
+            class={`mt-8 text-center py-2.5 px-4 rounded-lg text-sm font-semibold transition ${
+              plan.featured
+                ? "bg-signal text-white hover:opacity-95"
+                : "border border-hairline bg-canvas text-ink hover:bg-inset"
+            }`}
+          >
+            {plan.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
